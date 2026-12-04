@@ -1,0 +1,294 @@
+{
+  "datasets": [
+    {
+      "name": "2997db59",
+      "displayName": "gold_daily_reconciliation_kpis",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.default.gold_daily_reconciliation_kpis",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "e57c6535",
+      "displayName": "gold_3pl_billing_audit",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.default.gold_3pl_billing_audit",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "696dfc02",
+      "displayName": "silver_import_velocity",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.default.silver_import_velocity",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "b07a6848",
+      "displayName": "silver_inventory_reconciliation",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.default.silver_inventory_reconciliation",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "7fc9fce8",
+      "displayName": "Inventory Reconciliation",
+      "layout": [
+        {
+          "widget": {
+            "name": "stock-variance-units-by-discrepancy-type",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2997db59",
+                  "fields": [
+                    {
+                      "name": "reconciliation_status",
+                      "expression": "`reconciliation_status`"
+                    },
+                    {
+                      "name": "sum(total_variance_units)",
+                      "expression": "SUM(`total_variance_units`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Stock Variance Units by Discrepancy Type",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "reconciliation_status",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_variance_units)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 10
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "e573a3c0",
+      "displayName": "Import & Customs Velocity",
+      "layout": [
+        {
+          "widget": {
+            "name": "demurrage-fees-by-customs-hold-status",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "696dfc02",
+                  "fields": [
+                    {
+                      "name": "customs_hold_flag",
+                      "expression": "`customs_hold_flag`"
+                    },
+                    {
+                      "name": "demurrage_fee_gbp",
+                      "expression": "`demurrage_fee_gbp`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Demurrage Fees (£) by Customs Hold Status",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "customs_hold_flag",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "demurrage_fee_gbp",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 11,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "de00b79d",
+      "displayName": "3PL Billing Audit",
+      "layout": [
+        {
+          "widget": {
+            "name": "monthly-3pl-storage-overcharges",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e57c6535",
+                  "fields": [
+                    {
+                      "name": "monthly(billing_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `billing_month`)"
+                    },
+                    {
+                      "name": "sum(overcharge_gbp)",
+                      "expression": "SUM(`overcharge_gbp`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Monthly 3PL Storage Overcharges (£)\n<p>&nbsp;</p>\n",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(billing_month)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(overcharge_gbp)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 10,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
