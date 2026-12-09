@@ -50,3 +50,39 @@ Raw Scraped CSV (./data/honeywell_catalog.csv)
 │  • workspace.default.gold_3pl_billing_audit                             │
 │    └─ Monthly billed vs. theoretical pallet-days & £ overcharge claims  │
 └─────────────────────────────────────────────────────────────────────────┘
+
+```
+
+---
+
+## Interactive Executive Dashboards & Key Findings
+
+The 3-page interactive report ([`Dashboard Pages.lvdash.json`](./Dashboard%20Pages.lvdash.json)) is built natively in **Databricks AI/BI Dashboards** with global hub filtering (`3PL-Midlands-Corby` and `3PL-South-Thurrock`) and top-level KPI counters.
+
+### 1. Inventory Reconciliation Dashboard (ERP vs. 3PL WMS)
+* **Root-Cause Classification:** Isolates true `EDI_SYNC_DISCREPANCY` events (~550 units) and `QUARANTINED_DAMAGE_UNPOSTED` stock (~595 units) from transient `TIMING_LAG_PENDING_GRN` delays (~1,545 units) so inventory controllers prioritize genuine shrinkage.
+* **Batch & Shelf-Life Tracking:** Monitors `days_to_expiry` across 730-day sensor/calibration gas batches and 1,825-day hardware batches.
+
+<img src="images/dashboard_page1_reconciliation.png" alt="Inventory Reconciliation Dashboard" width="100%">
+
+### 2. Import Customs & Dock-to-Stock Velocity Dashboard
+* **Hazmat Customs Impact:** Quantifies `~£7,685` in cumulative port demurrage exposure concentrated entirely on shipments flagged with customs holds (`customs_hold_flag = 1`), driven by Hazmat calibration gases (`HS 2804.10.00`) and international origins.
+* **Warehouse Turnaround:** Tracks `dock_to_stock_hours` from 3PL gate-in to putaway timestamp by hub and freight forwarder.
+
+<img src="images/dashboard_page2_import_velocity.png" alt="Import and Customs Velocity Dashboard" width="100%">
+
+### 3. 3PL Pallet Storage Billing Audit Dashboard
+* **Automated Invoice Verification:** Recomputes daily theoretical pallet occupancy (`CEIL((available_qty + quarantined_qty) / units_per_pallet)`) against 3PL billed pallet counts at `£0.65/pallet-day`, uncovering rising monthly storage overcharges from `£5` in Jan 2026 to `£145` in Jun 2026 (`~£405` total recoverable claims).
+
+<img src="images/dashboard_page3_billing_audit.png" alt="3PL Billing Audit Dashboard" width="100%">
+
+---
+
+## Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| [`data/honeywell_catalog.csv`](./data/honeywell_catalog.csv) | Raw scraped Honeywell BW SKU catalog input dataset |
+| [`HoneywellERP.ipynb`](./HoneywellERP.ipynb) | End-to-end Spark SQL pipeline creating Bronze, Silver, and Gold Delta tables |
+| [`Dashboard Pages.lvdash.json`](./Dashboard%20Pages.lvdash.json) | Version-controlled Databricks AI/BI 3-page executive dashboard definition |
+| [`images/`](./images/) | Full-page screenshots of the published Databricks AI/BI Dashboards |
