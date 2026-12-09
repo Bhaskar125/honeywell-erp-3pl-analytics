@@ -143,9 +143,58 @@
           },
           "position": {
             "x": 0,
-            "y": 0,
+            "y": 2,
             "width": 12,
             "height": 10
+          }
+        },
+        {
+          "widget": {
+            "name": "54d0f854",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2997db59",
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {}
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "aab8ce65",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
           }
         }
       ],
@@ -192,7 +241,7 @@
                 "x": {
                   "fieldName": "customs_hold_flag",
                   "scale": {
-                    "type": "quantitative"
+                    "type": "categorical"
                   }
                 },
                 "y": {
